@@ -1,13 +1,106 @@
-body {
+:root {
+  --color-primary: #c25e3f;    /* Terracotta */
+  --color-primary-hover: #a84f33;
+  --color-secondary: #4b6653;  /* Deep nature green */
+  --color-bg: #f4eee8;         /* Earthy off-white slightly darker for 3D contrast */
+  --color-card-bg: #ffffff;
+  --color-text-dark: #2c241e;  /* Deep brownish black */
+  --color-text-muted: #7b7167;
+  --color-nav-bg: rgba(244, 238, 232, 0.85);
+  
+  --font-sans: 'Outfit', -apple-system, sans-serif;
+  --font-serif: 'Lora', serif;
+  
+  --shadow-sm: 0 4px 6px rgba(44, 36, 30, 0.05);
+  --shadow-md: 0 10px 15px -3px rgba(44, 36, 30, 0.08), 0 4px 6px -2px rgba(44, 36, 30, 0.04);
+  --shadow-hover: 0 20px 25px -5px rgba(44, 36, 30, 0.1), 0 10px 10px -5px rgba(44, 36, 30, 0.04);
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-md: 12px;
+  --radius-lg: 24px;
+}
+
+[data-theme='dark'] {
+  --color-primary: #d97757;    /* Brighter terracotta for contrast */
+  --color-primary-hover: #e88d70;
+  --color-secondary: #5e7a68;  /* Lighter nature green */
+  --color-bg: #1c1917;         /* Deep dark earthy clay */
+  --color-card-bg: #292524;    /* Slightly lighter than bg */
+  --color-text-dark: #f4eee8;  /* Creamy white for text */
+  --color-text-muted: #a8a29e; /* Muted stone */
+  --color-nav-bg: rgba(28, 25, 23, 0.85);
+}
+
+html, body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+  background-color: var(--color-bg) !important;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+::-moz-selection {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-dark);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-text-dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Custom Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #d4c3b3 var(--color-bg);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4c3b3;
+  border-radius: 10px;
+  border: 3px solid var(--color-bg); /* Crea un falso padding */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
 }
